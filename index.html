@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #001f4d, #004080);
+      color: #cce6ff;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding-top: 100px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 50px;
+    }
+
+    #letter {
+      font-size: 22px;
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    #openButton {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #66b3ff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    #openButton:hover {
+      background: #99ccff;
+      transform: scale(1.1);
+    }
+
+    /* Kiss animation */
+    #kiss {
+      width: 50px;
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+transform: translateX(-50%);
+      display: none;
+      animation: floatKiss 3s ease-in-out infinite;
+    }
+
+    @keyframes floatKiss {
+      0% {transform: translateX(-50%) translateY(0) scale(1);}
+      50% {transform: translateX(-50%) translateY(-30px) scale(1.2);}
+      100% {transform: translateX(-50%) translateY(0) scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+<h1>Click to Reveal My Letter 💙</h1>
+
+<button id="openButton" onclick="showLetter()">OPEN</button>
+
+<p id="letter">
+If love were code, you would be the program I never want to terminate.<br><br>
+Every memory with you compiled into something permanent.<br><br>
+I made this just for you 💙
+</p>
+
+<img id="kiss" src="https://i.imgur.com/6X0jS9H.png" alt="kiss">
+
+<script>
+function showLetter() {
+  document.getElementById('letter').style.display = 'block';
+  document.getElementById('openButton').style.display = 'none';
+  const kiss = document.getElementById('kiss');
+  kiss.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
